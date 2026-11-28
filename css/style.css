@@ -159,38 +159,6 @@ body {
   color: white;
 }
 
-/* Light mode adjustments (when .dark is removed) */
-html:not(.dark) .modern-card {
-  background: #ffffff;
-  border-color: #e2e8f0;
-  color: #1e2937;
-}
-
-html:not(.dark) .glass {
-  background: rgba(255, 255, 255, 0.9);
-  border-color: #e2e8f0;
-}
-
-html:not(.dark) .nav-link {
-  color: #475569;
-}
-
-html:not(.dark) .nav-link:hover {
-  color: #0f172a;
-}
-
-html:not(.dark) .section-header {
-  color: #0f172a;
-}
-
-html:not(.dark) .text-slate-300 {
-  color: #475569;
-}
-
-html:not(.dark) .text-slate-400 {
-  color: #64748b;
-}
-
 .competency-card {
   background: #0f172a;
   border: 1px solid #334155;
@@ -212,4 +180,263 @@ html:not(.dark) .text-slate-400 {
 .competency-list li {
   margin-bottom: 0.6rem;
   color: #cbd5e1;
+}
+
+
+/* ============================================
+   Mobile fixes - prevent horizontal overflow
+   ============================================ */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+/* Let grid/flex children shrink instead of forcing the page wider */
+.grid > *,
+.flex > * {
+  min-width: 0;
+}
+
+/* Keep icon boxes / buttons from being squashed by the rule above */
+.flex-shrink-0,
+.shrink-0 {
+  min-width: auto;
+}
+
+@media (max-width: 640px) {
+  .section-header {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+  .metric-value {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+}
+
+/* ============================================
+   LIGHT THEME - soft neutral, high contrast
+   (active when <html> has no .dark class)
+   Palette: page #f7f8fa | surface #ffffff | band #eef2f6
+            border #e2e8f0 | text #1e293b | accent #0e7490
+   ============================================ */
+html:not(.dark) {
+  --l-page: #f7f8fa;
+  --l-surface: #ffffff;
+  --l-band: #eef2f6;
+  --l-border: #e2e8f0;
+  --l-border-strong: #cbd5e1;
+  --l-text: #1e293b;
+  --l-text-2: #475569;
+  --l-text-3: #5f6f85;
+  --l-text-4: #6b7a90;
+  --l-accent: #0e7490;
+  --l-accent-bright: #0891b2;
+  --l-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.05);
+  --l-shadow-hover: 0 12px 32px rgba(15, 23, 42, 0.1);
+}
+
+html:not(.dark) body,
+body {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Backgrounds */
+html:not(.dark) body,
+html:not(.dark) .bg-slate-950 {
+  background-color: var(--l-page);
+}
+html:not(.dark) body {
+  color: var(--l-text);
+}
+html:not(.dark) .bg-slate-900,
+html:not(.dark) .modern-card,
+html:not(.dark) .competency-card {
+  background-color: var(--l-surface);
+}
+html:not(.dark) .bg-slate-900\/70,
+html:not(.dark) .bg-slate-800,
+html:not(.dark) .tech-tag {
+  background-color: var(--l-band);
+}
+html:not(.dark) .bg-slate-700 {
+  background-color: #dfe5ee;
+}
+html:not(.dark) .bg-white\/5 {
+  background-color: rgba(15, 23, 42, 0.04);
+}
+
+/* Borders */
+html:not(.dark) .border-slate-800,
+html:not(.dark) .border-slate-700,
+html:not(.dark) .modern-card,
+html:not(.dark) .competency-card,
+html:not(.dark) .glass {
+  border-color: var(--l-border);
+}
+html:not(.dark) .border-slate-600,
+html:not(.dark) .hover\:border-slate-600:hover {
+  border-color: var(--l-border-strong);
+}
+html:not(.dark) .border-white\/10,
+html:not(.dark) .ring-white\/10 {
+  border-color: rgba(15, 23, 42, 0.1);
+  --tw-ring-color: rgba(15, 23, 42, 0.08);
+}
+html:not(.dark) .tech-tag {
+  border-color: #dbe2ea;
+}
+
+/* Text */
+html:not(.dark) .text-slate-200,
+html:not(.dark) .text-white {
+  color: var(--l-text);
+}
+html:not(.dark) .text-slate-300,
+html:not(.dark) .competency-list li {
+  color: var(--l-text-2);
+}
+html:not(.dark) .text-slate-400,
+html:not(.dark) .tech-tag {
+  color: var(--l-text-3);
+}
+html:not(.dark) .text-slate-500 {
+  color: var(--l-text-4);
+}
+html:not(.dark) .section-header,
+html:not(.dark) .metric-value,
+html:not(.dark) .hover\:text-white:hover {
+  color: #0f172a;
+}
+/* White text that sits on photos stays white */
+html:not(.dark) .dash-card .text-white,
+html:not(.dark) .bg-black\/70 {
+  color: #fff;
+}
+
+/* Accent colours: darker shades so they stay readable on white */
+html:not(.dark) .text-cyan-400,
+html:not(.dark) .group-hover\:text-cyan-400:hover,
+html:not(.dark) .group:hover .group-hover\:text-cyan-400,
+html:not(.dark) .hover\:text-cyan-400:hover,
+html:not(.dark) .nav-active,
+html:not(.dark) .competency-title {
+  color: var(--l-accent);
+}
+html:not(.dark) .hover\:text-cyan-300:hover {
+  color: var(--l-accent-bright);
+}
+html:not(.dark) .text-emerald-400 { color: #047857; }
+html:not(.dark) .text-violet-400  { color: #6d28d9; }
+html:not(.dark) .text-amber-400   { color: #b45309; }
+html:not(.dark) .text-blue-400    { color: #1d4ed8; }
+html:not(.dark) .text-red-400     { color: #b91c1c; }
+
+html:not(.dark) .bg-emerald-900\/60 { background-color: #d1fae5; }
+html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5, 150, 105, 0.1); }
+html:not(.dark) .bg-violet-500\/10  { background-color: rgba(109, 40, 217, 0.08); }
+html:not(.dark) .bg-amber-500\/10   { background-color: rgba(180, 83, 9, 0.09); }
+html:not(.dark) .bg-blue-500\/10    { background-color: rgba(29, 78, 216, 0.08); }
+html:not(.dark) .bg-red-500\/10     { background-color: rgba(185, 28, 28, 0.08); }
+html:not(.dark) .bg-cyan-500\/10    { background-color: rgba(14, 116, 144, 0.08); }
+html:not(.dark) .bg-emerald-400      { background-color: #10b981; }
+
+/* Buttons */
+html:not(.dark) .bg-cyan-500 {
+  background-color: var(--l-accent-bright);
+}
+html:not(.dark) .bg-cyan-500.text-slate-950,
+html:not(.dark) .hover\:bg-cyan-600:hover {
+  color: #fff;
+}
+html:not(.dark) .hover\:bg-cyan-600:hover {
+  background-color: var(--l-accent);
+}
+html:not(.dark) .bg-white.text-slate-950 {
+  background-color: #0f172a;
+  color: #fff;
+}
+html:not(.dark) .hover\:bg-slate-100:hover {
+  background-color: #1e293b;
+}
+html:not(.dark) .hover\:bg-slate-900:hover {
+  background-color: var(--l-band);
+}
+html:not(.dark) .hover\:bg-cyan-950:hover,
+html:not(.dark) .hover\:bg-cyan-950\/60:hover {
+  background-color: rgba(8, 145, 178, 0.08);
+}
+html:not(.dark) .border-cyan-600\/60,
+html:not(.dark) .hover\:border-cyan-600\/70:hover,
+html:not(.dark) .hover\:border-cyan-600:hover {
+  border-color: rgba(14, 116, 144, 0.55);
+}
+html:not(.dark) .border-cyan-500\/30 { border-color: rgba(14, 116, 144, 0.3); }
+html:not(.dark) .border-cyan-500\/20 { border-color: rgba(14, 116, 144, 0.2); }
+html:not(.dark) .border-cyan-500\/10 { border-color: rgba(14, 116, 144, 0.1); }
+
+/* Navigation */
+html:not(.dark) .glass {
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04);
+}
+html:not(.dark) .nav-link { color: var(--l-text-2); }
+html:not(.dark) .nav-link:hover { color: #0f172a; }
+html:not(.dark) .nav-link:after { background-color: var(--l-accent-bright); }
+
+/* Cards: soft shadow instead of heavy borders */
+html:not(.dark) .modern-card,
+html:not(.dark) .competency-card {
+  box-shadow: var(--l-shadow);
+}
+html:not(.dark) .project-card:hover,
+html:not(.dark) .cert-card:hover,
+html:not(.dark) .dash-card:hover,
+html:not(.dark) .competency-card:hover {
+  box-shadow: var(--l-shadow-hover);
+  border-color: rgba(14, 116, 144, 0.35);
+}
+html:not(.dark) .shadow-black\/60,
+html:not(.dark) .shadow-xl,
+html:not(.dark) .shadow-2xl {
+  box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.18);
+}
+
+/* Decorations */
+html:not(.dark) .timeline-dot {
+  box-shadow:
+    0 0 0 4px var(--l-page),
+    0 0 0 7px rgba(14, 116, 144, 0.25);
+}
+html:not(.dark) .ring-cyan-400\/20 { --tw-ring-color: rgba(14, 116, 144, 0.2); }
+html:not(.dark) .section-divider {
+  background: linear-gradient(to right, transparent, var(--l-border-strong), transparent);
+}
+html:not(.dark) .data-viz-bg {
+  background:
+    radial-gradient(circle at 25% 30%, rgba(14, 116, 144, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 75% 70%, rgba(14, 116, 144, 0.04) 0%, transparent 50%);
+}
+/* Hero particles are light cyan; recolour to a soft teal-blue on white */
+html:not(.dark) #hero-canvas {
+  filter: invert(1) hue-rotate(180deg) saturate(0.8);
+}
+
+/* Modal backdrops: soft instead of near-black */
+html:not(.dark) .bg-black\/90,
+html:not(.dark) .bg-black\/95 {
+  background-color: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
 }
